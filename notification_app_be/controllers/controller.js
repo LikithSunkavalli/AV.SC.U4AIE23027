@@ -1,14 +1,36 @@
-const getNotifications = async(req,res)=>{
-  const notifications=[{
+const getNotifications = async (req, res) => {
+  const notifications = [
+    {
       id: 1,
       type: "Delivery",
-      message: "Amazon",
-      isRead: false},
+      message: "Amazon package arriving",
+      isRead: false,
+    },
     {
       id: 2,
       type: "Meeting",
-      message: "Google",
-      isRead: true}
-    ];
-  res.json({notifications});};
-module.exports = {getNotifications};
+      message: "Google Meet at 3 PM",
+      isRead: true,
+    },
+    {
+      id: 3,
+      type: "Message",
+      message: "New message from John",
+      isRead: false,
+    },
+    {
+      id: 4,
+      type: "App",
+      message: "Instagram updated successfully",
+      isRead: false,
+    },
+  ];
+
+  res.json({
+    notifications,
+  });
+};
+
+module.exports = {
+  getNotifications,
+};
