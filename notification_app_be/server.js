@@ -1,27 +1,42 @@
+require("dotenv").config();
+
 const express = require("express");
 const cors = require("cors");
-const app = express();
+
 const generateToken = require("./utils/auth");
+
 const middleware = require("./middleware/middleware");
 const routes = require("./routes/routes");
-const controller = require("./controllers/controller");
-const logger = require("./utils/logger");
-const auth = require("./utils/auth");
+
+const app = express();
+
 app.use(cors());
 app.use(express.json());
+
 app.use(middleware);
+
 app.use("/notifications", routes);
+
 app.get("/", (req, res) => {
   res.send("Notifications running in Backend");
 });
-const port = process.env.port || 5000;
+
+const PORT = process.env.PORT || 5000;
+
 const startServer = async () => {
-  const token = await generateToken();
+  try {
+    const token = await generateToken();
 
-  process.env.ACCESS_TOKEN = token;
+    process.env.ACCESS_TOKEN = token;
 
-  app.listen(port, () => {
-    console.log(`Server running on port ${port}`);
-  });
+    console.log("Access Token Generated");
+
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.log("Server Startup Failed");
+  }
 };
+
 startServer();

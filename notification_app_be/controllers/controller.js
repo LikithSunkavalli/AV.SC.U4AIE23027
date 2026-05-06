@@ -1,4 +1,11 @@
+const Log = require('../utils/logger');
 const getNotifications = async (req, res) => {
+    await Log(
+  "backend",
+  "info",
+  "controller",
+  "Fetching notifications"
+);
   const notifications = [
     {
       id: 1,

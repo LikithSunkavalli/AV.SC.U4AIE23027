@@ -1,31 +1,26 @@
-import axios from 'axios';
+const axios = require("axios");
 
 const Log = async (stack, level, packageName, message) => {
-
   try {
-
     await axios.post(
-
-      'http://20.207.122.201/evaluation-service/logs',
+      "http://20.207.122.201/evaluation-service/logs",
 
       {
         stack,
         level,
         package: packageName,
-        message
+        message,
       },
 
       {
         headers: {
-          Authorization: `Bearer YOUR_ACCESS_TOKEN`
-        }
-      }
-
+          Authorization: `Bearer ${process.env.ACCESS_TOKEN}`,
+        },
+      },
     );
-
   } catch (error) {
-
+    console.log("Logging Failed");
   }
 };
 
-export default Log;
+module.exports = Log;
